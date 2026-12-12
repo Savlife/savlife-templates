@@ -8,6 +8,7 @@
       "name": "Executive Clean",
       "tier": "starter",
       "tierLabel": "Starter",
+      "allowedPlans": ["starter", "growth", "pro"],
       "category": "clinic",
       "categoryLabel": "Clinics & Doctors",
       "vibe": "Trustworthy",
@@ -21,7 +22,7 @@
         "Blood Pressure & Sugar Check — ₹100",
         "Home Visit Appointment"
       ],
-      "desc": "Clean, trustworthy single-page layout for clinics, doctors, coaching classes, and professionals.",
+      "desc": "Available across Starter, Growth and Pro plans.",
       "entryPath": "websites/site-executive/index.html",
       "thumbPath": "websites/site-executive/thumb.webp"
     },
@@ -30,6 +31,7 @@
       "name": "Dark Studio Pro",
       "tier": "growth",
       "tierLabel": "Growth",
+      "allowedPlans": ["growth", "pro"],
       "category": "freelancer",
       "categoryLabel": "Freelancer & Portfolio",
       "vibe": "Bold & Modern",
@@ -43,7 +45,7 @@
         "Event Coverage — ₹8,500",
         "Product Reels Pack — ₹4,999"
       ],
-      "desc": "Sleek dark single-page layout for gyms, salons, photographers, and freelancers.",
+      "desc": "Available for Growth and Pro plans.",
       "entryPath": "websites/site-dark-studio/index.html",
       "thumbPath": "websites/site-dark-studio/thumb.webp"
     },
@@ -52,6 +54,7 @@
       "name": "Warm Craft Local",
       "tier": "starter",
       "tierLabel": "Starter",
+      "allowedPlans": ["starter", "growth", "pro"],
       "category": "home-services",
       "categoryLabel": "Home Services",
       "vibe": "Warm & Local",
@@ -65,7 +68,7 @@
         "AC Gas Refill & Service — ₹599",
         "Full Home Wiring Estimate"
       ],
-      "desc": "Warm, friendly single-page layout for local shops, home services, bakeries, and boutiques.",
+      "desc": "Available across Starter, Growth and Pro plans.",
       "entryPath": "websites/site-warm-craft/index.html",
       "thumbPath": "websites/site-warm-craft/thumb.webp"
     }
