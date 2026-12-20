@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta tags aur SEO setup -->
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{BUSINESS_NAME}} — {{TAGLINE}} in {{CITY}}." />
+  <meta name="theme-color" content="{{BRAND_COLOR}}" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{SITE_TITLE}}" />
+  <meta property="og:description" content="{{TAGLINE}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{SITE_TITLE}}" />
+  <meta name="twitter:description" content="{{TAGLINE}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+  <!-- Editorial Typography: Playfair Display, Dancing Script aur Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">{{SEO_SCHEMA_JSON}}</script>
+</head>
+<body>
+  <!-- Dark Top Info Bar -->
+  <div class="topbar" id="top">
+    <div class="container topbar-inner">
+      <div class="topbar-info">
+        <span class="topbar-tag">{{CATEGORY}}</span>
+        <span class="topbar-item">
+          <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{WORKING_HOURS}}
+        </span>
+        <span class="topbar-item topbar-hide-sm">
+          <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{CITY}}
+        </span>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:{{PHONE}}" class="topbar-phone" data-track="topbar-call">
+          <svg class="ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          {{PHONE}}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky White Navbar -->
+  <header class="site-nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="blogo" aria-label="{{BUSINESS_NAME}} Home">
+        <span class="bico" aria-hidden="true">
+          <svg class="ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <span class="btext">
+          <strong class="bname">{{BUSINESS_NAME}}</strong>
+          <span class="bsub">{{CATEGORY}} &bull; {{CITY}}</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-menu" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:{{PHONE}}" class="btn btn-outline-brand btn-sm" data-track="nav-call">Call Now</a>
+        <a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm" data-track="nav-whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Hero Section with Readable Scrim + Signature Circular Showcase -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-wrap" aria-hidden="true">
+        <img
+          src="{{HERO_IMAGE}}"
+          alt="{{BUSINESS_NAME}} in {{CITY}}"
+          class="hero-bg-img"
+          loading="eager"
+          decoding="async"
+          onerror="this.style.display='none'"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="hs hs1" aria-hidden="true"></div>
+      <div class="hs hs2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="hbadge">
+            <span class="hbadge-dot" aria-hidden="true"></span>
+            <span>{{CATEGORY}} &bull; {{CITY}}</span>
+          </div>
+
+          <h1 class="hero-title">{{BUSINESS_NAME}}</h1>
+          <p class="hero-tagline">{{TAGLINE}}</p>
+
+          <div class="hero-cta">
+            <a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-lg" data-track="hero-whatsapp">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Chat on WhatsApp
+            </a>
+            <a href="tel:{{PHONE}}" class="btn btn-light-pill btn-lg" data-track="hero-call">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Call Now
+            </a>
+            <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="btn btn-ghost-pill btn-lg" data-track="hero-vcf">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Contact
+            </a>
+          </div>
+
+          <div class="hstats">
+            <div class="hstat">
+              <span class="snum">5.0<em>★</em></span>
+              <small>Customer Rated</small>
+            </div>
+            <div class="sdiv" aria-hidden="true"></div>
+            <div class="hstat">
+              <span class="snum">100<em>%</em></span>
+              <small>Verified Local</small>
+            </div>
+            <div class="sdiv" aria-hidden="true"></div>
+            <div class="hstat">
+              <span class="snum">Fast</span>
+              <small>Direct Support</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular Framed Hero Image + Floating Highlight Cards -->
+        <div class="hero-right">
+          <div class="hcircle">
+            <img
+              src="{{HERO_IMAGE}}"
+              alt="{{BUSINESS_NAME}} Showcase"
+              class="hcircle-img"
+              loading="eager"
+              decoding="async"
+              onerror="this.style.display='none'"
+            />
+
+            <div class="fcard fc1">
+              <span class="fcoi fcoi-brand" aria-hidden="true">★</span>
+              <div>
+                <strong class="fcnum">Top Rated</strong>
+                <span class="fcsm">Trusted in {{CITY}}</span>
+              </div>
+            </div>
+
+            <div class="fcard fc2">
+              <span class="fcoi fcoi-gold" aria-hidden="true">⏱</span>
+              <div>
+                <strong class="fcnum">Open Hours</strong>
+                <span class="fcsm">{{WORKING_HOURS}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Brand Marquee Strip -->
+    <div class="mqsec" aria-hidden="true">
+      <div class="mqtrack">
+        <span class="mqitem"><span>&bull;</span> {{BUSINESS_NAME}}</span>
+        <span class="mqitem"><span>&bull;</span> {{CATEGORY}}</span>
+        <span class="mqitem"><span>&bull;</span> Serving {{CITY}}</span>
+        <span class="mqitem"><span>&bull;</span> Direct Call &amp; WhatsApp</span>
+        <span class="mqitem"><span>&bull;</span> Transparent Pricing</span>
+        <span class="mqitem"><span>&bull;</span> {{WORKING_HOURS}}</span>
+        <span class="mqitem"><span>&bull;</span> {{BUSINESS_NAME}}</span>
+        <span class="mqitem"><span>&bull;</span> {{CATEGORY}}</span>
+        <span class="mqitem"><span>&bull;</span> Serving {{CITY}}</span>
+        <span class="mqitem"><span>&bull;</span> Direct Call &amp; WhatsApp</span>
+        <span class="mqitem"><span>&bull;</span> Transparent Pricing</span>
+        <span class="mqitem"><span>&bull;</span> {{WORKING_HOURS}}</span>
+      </div>
+    </div>
+
+    <!-- 4-Item Trust Strip -->
+    <section class="trust-strip" aria-label="Key Highlights">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card">
+            <span class="ftico ftico-brand" aria-hidden="true">★</span>
+            <div>
+              <strong>Trusted Local Quality</strong>
+              <span>Serving customers in {{CITY}}</span>
+            </div>
+          </div>
+          <div class="trust-card">
+            <span class="ftico ftico-gold" aria-hidden="true">⏱</span>
+            <div>
+              <strong>Working Hours</strong>
+              <span>{{WORKING_HOURS}}</span>
+            </div>
+          </div>
+          <div class="trust-card">
+            <span class="ftico ftico-green" aria-hidden="true">⚡</span>
+            <div>
+              <strong>Direct Response</strong>
+              <span>Instant Call &amp; WhatsApp</span>
+            </div>
+          </div>
+          <div class="trust-card">
+            <span class="ftico ftico-brand" aria-hidden="true">✓</span>
+            <div>
+              <strong>Transparent Pricing</strong>
+              <span>Clear Estimates, No Hidden Fees</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section with Stacked Visual Frame -->
+    <section class="section section-white" id="about">
+      <div class="container about-grid">
+        <div class="astack">
+          <div class="amain">
+            <img
+              src="{{HERO_IMAGE}}"
+              alt="About {{BUSINESS_NAME}}"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="aexp">
+            <span class="anum">5.0★</span>
+            <small>Trusted in {{CITY}}</small>
+          </div>
+        </div>
+
+        <div class="about-body">
+          <span class="slbl">Our Story</span>
+          <h2 class="stitle">Quality &amp; Care You Can <span>Count On</span></h2>
+          <div class="sline lft"></div>
+          <p class="sdesc about-copy">{{ABOUT_TEXT}}</p>
+
+          <div class="about-features">
+            <div class="fti">
+              <span class="ftico ftico-brand" aria-hidden="true">✓</span>
+              <div>
+                <h6>Led By {{OWNER_NAME}}</h6>
+                <p>Personal attention, reliable execution, and direct communication on every enquiry.</p>
+              </div>
+            </div>
+            <div class="fti">
+              <span class="ftico ftico-gold" aria-hidden="true">★</span>
+              <div>
+                <h6>Consistent Local Standards</h6>
+                <p>Built for long-term relationships with customers across {{CITY}}.</p>
+              </div>
+            </div>
+            <div class="fti">
+              <span class="ftico ftico-green" aria-hidden="true">☎</span>
+              <div>
+                <h6>Easy 1-Tap Connect</h6>
+                <p>Reach us directly on {{PHONE}} or save our contact card for quick access.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cta">
+            <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="btn btn-brand" data-track="about-vcf">
+              Save Contact (.vcf)
+            </a>
+            <a href="#contact" class="btn btn-outline-brand">Visit Location</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Offerings Section -->
+    <section class="section section-light" id="services">
+      <div class="container">
+        <div class="sec-head">
+          <span class="slbl">What We Offer</span>
+          <h2 class="stitle">Our Services &amp; <span>Solutions</span></h2>
+          <div class="sline"></div>
+          <p class="sdesc">Explore our offerings designed for dependable results and transparent pricing in {{CITY}}.</p>
+        </div>
+
+        <div class="services-grid" id="services-container">
+          {{SERVICES_HTML}}
+        </div>
+
+        <div class="empty-state" id="services-empty" hidden>
+          <p>Message us on WhatsApp or call directly to get our latest service catalogue and custom quote.</p>
+          <a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-sm">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Gallery Section (Bento Grid) -->
+    <section class="section section-cream" id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <span class="slbl">Visual Showcase</span>
+          <h2 class="stitle">Our Work &amp; <span>Gallery</span></h2>
+          <div class="sline"></div>
+          <p class="sdesc">A glimpse into our workspace, recent projects, and everyday quality standards.</p>
+        </div>
+
+        <div class="ggrid" id="gallery-container">
+          {{GALLERY_IMAGES_HTML}}
+        </div>
+
+        <div class="empty-state" id="gallery-empty" hidden>
+          <p>Gallery photos are being updated. Connect on WhatsApp to view recent work samples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Star Customer Reviews Section -->
+    <section class="section section-white" id="reviews">
+      <div class="container">
+        <div class="sec-head">
+          <span class="slbl">Client Testimonials</span>
+          <h2 class="stitle">What Our <span>Customers Say</span></h2>
+          <div class="sline"></div>
+          <p class="sdesc">Rated 5.0 ★ by customers across {{CITY}} for timely service and genuine care.</p>
+        </div>
+
+        <div class="reviews-grid" id="reviews-container">
+          {{REVIEWS_HTML}}
+        </div>
+
+        <div class="empty-state" id="reviews-empty" hidden>
+          <p>Customer feedback is at the heart of everything we do. Reach out today to experience our service.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Google Map & Direct Connect Section -->
+    <section class="section section-light" id="contact">
+      <div class="container">
+        <div class="sec-head">
+          <span class="slbl">Get In Touch</span>
+          <h2 class="stitle">Visit or <span>Connect Today</span></h2>
+          <div class="sline"></div>
+          <p class="sdesc">Call, chat on WhatsApp, or open Google Maps for directions to {{BUSINESS_NAME}}.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Dark Info Card (Signature Sarab Contact Style) -->
+          <div class="ctdark">
+            <h4>{{BUSINESS_NAME}}</h4>
+            <p class="ctsub">Managed by {{OWNER_NAME}} &bull; {{CATEGORY}}</p>
+
+            <div class="ctitem">
+              <span class="cticon" aria-hidden="true">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div class="ctinfo">
+                <strong>Address</strong>
+                <span>{{ADDRESS}}</span>
+              </div>
+            </div>
+
+            <div class="ctitem">
+              <span class="cticon" aria-hidden="true">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div class="ctinfo">
+                <strong>Phone &amp; WhatsApp</strong>
+                <span><a href="tel:{{PHONE}}" data-track="contact-phone-link">{{PHONE}}</a></span>
+              </div>
+            </div>
+
+            <div class="ctitem">
+              <span class="cticon" aria-hidden="true">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div class="ctinfo">
+                <strong>Working Hours</strong>
+                <span>{{WORKING_HOURS}}</span>
+              </div>
+            </div>
+
+            <div class="ctsocrow" id="contact-social">
+              {{SOCIAL_LINKS_HTML}}
+            </div>
+          </div>
+
+          <!-- Action Card: Google Maps, Call, WhatsApp & VCF -->
+          <div class="ctcard">
+            <span class="slbl">Quick Actions</span>
+            <h3>Ready to Book or Enquire?</h3>
+            <p class="sdesc">Connect directly with {{OWNER_NAME}} for prompt support, bookings, or estimates in {{CITY}}.</p>
+
+            <div class="ct-actions">
+              <a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block" data-track="contact-whatsapp">
+                Chat on WhatsApp
+              </a>
+              <a href="tel:{{PHONE}}" class="btn btn-brand btn-block" data-track="contact-call">
+                Call {{PHONE}}
+              </a>
+              <a href="{{MAP_LINK}}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-brand btn-block" data-track="contact-map">
+                Open Location on Google Maps
+              </a>
+              <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="btn btn-soft btn-block" data-track="contact-vcf">
+                1-Click Save Contact (.vcf)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Editorial Footer with SavLife Badge -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="fnm">{{BUSINESS_NAME}}</div>
+        <p class="fdesc">{{TAGLINE}}</p>
+        <div class="fsoc">
+          {{SOCIAL_LINKS_HTML}}
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="ftit">Quick Links</h5>
+        <ul class="flinks">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5 class="ftit">Reach Us</h5>
+        <ul class="flinks">
+          <li>{{ADDRESS}}</li>
+          <li>{{WORKING_HOURS}}</li>
+          <li><a href="tel:{{PHONE}}" data-track="footer-call">{{PHONE}}</a></li>
+          <li><a href="{{MAP_LINK}}" target="_blank" rel="noopener noreferrer" data-track="footer-map">View on Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p class="copyright">&copy; <span id="current-year">2026</span> {{BUSINESS_NAME}}. All rights reserved.</p>
+        <div class="savlife-badge-slot">
+          {{SAVLIFE_BADGE_HTML}}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Call / WhatsApp Bar -->
+  <div class="mobile-bar" role="region" aria-label="Quick Contact Bar">
+    <a href="tel:{{PHONE}}" class="mob-btn mob-call" data-track="mobile-call">
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call Now</span>
+    </a>
+    <a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="mob-btn mob-wa" data-track="mobile-whatsapp">
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Safe Vanilla JS -->
+  <script src="./script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "slug": "site-atelier-prime",
+  "name": "Atelier Prime",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
+  "category": "local-shop",
+  "categoryLabel": "Local Business & Services",
+  "vibe": "Warm & Editorial",
+  "isDark": false,
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Apex Local Solutions",
+  "sampleTagline": "Reliable, transparent, and fast local service crafted with everyday care.",
+  "sampleServices": [
+    "Standard Consultation & Inspection",
+    "Priority On-Site Service",
+    "Annual Maintenance & Support"
+  ],
+  "desc": "An editorial warm-luxury single-page website featuring a dark topbar, Playfair Display typography, circular hero showcase, scrolling marquee, 4-item trust strip, bento gallery, cream review cards, dark contact panel, and instant Call/WhatsApp actions.",
+  "entryPath": "websites/site-atelier-prime/index.html",
+  "thumbPath": "websites/site-atelier-prime/thumb.webp"
+}
