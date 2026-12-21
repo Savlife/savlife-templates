@@ -1,9 +1,9 @@
 {
   "slug": "site-sarab-prime",
   "name": "Sarab Prime",
-  "tier": "starter",
-  "tierLabel": "starter",
-  "allowedPlans": [ "starter","growth", "pro"],
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
   "category": "local-shop",
   "categoryLabel": "Local Business & Services",
   "vibe": "Bold & Modern",

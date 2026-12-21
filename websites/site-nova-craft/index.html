@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta Tags aur SEO Setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{TAGLINE}}" />
+  <meta property="og:title" content="{{SITE_TITLE}}" />
+  <meta property="og:description" content="{{TAGLINE}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans aur DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- LocalBusiness Structured Data -->
+  <script type="application/ld+json">{{SEO_SCHEMA_JSON}}</script>
+</head>
+<body>
+  <!-- Clean White Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="{{BUSINESS_NAME}} Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+            <line x1="12" y1="22" x2="12" y2="15.5" />
+            <polyline points="22 8.5 12 15.5 2 8.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">{{BUSINESS_NAME}}</span>
+          <span class="brand-sub">{{CATEGORY}}</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+
+        <div class="nav-actions">
+          <a
+            href="https://wa.me/{{WHATSAPP}}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-brand"
+          >
+            WhatsApp
+          </a>
+          <a href="tel:{{PHONE}}" class="nav-phone-link">
+            <svg viewBox="0 0 24 24" class="ico-xs" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>{{PHONE}}</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Full-Bleed Hero with Frosted Quick Desk Card -->
+    <section class="hero-section">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="{{HERO_IMAGE}}"
+          alt="{{BUSINESS_NAME}} showcase"
+          class="hero-img"
+          onerror="this.style.display='none';"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge">{{CATEGORY}} &bull; {{CITY}}</span>
+          <h1 class="hero-title">{{BUSINESS_NAME}}</h1>
+          <p class="hero-tagline">{{TAGLINE}}</p>
+
+          <div class="hero-buttons">
+            <a
+              href="https://wa.me/{{WHATSAPP}}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-lg btn-brand"
+            >
+              <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Chat on WhatsApp
+            </a>
+            <a href="tel:{{PHONE}}" class="btn btn-lg btn-white">
+              <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              Call Now
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-desk-card" aria-label="Quick Service Desk">
+          <div class="desk-head">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h2>Quick Service Desk</h2>
+          </div>
+
+          <ul class="desk-list">
+            <li>
+              <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              <span><strong>Hours:</strong> {{WORKING_HOURS}}</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span><strong>Serving:</strong> {{CITY}} &amp; nearby areas</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span><strong>Direct Line:</strong> {{PHONE}}</span>
+            </li>
+          </ul>
+
+          <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="btn btn-outline-brand btn-block">
+            Save Contact (.vcf)
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Overlapping 4-Item White Trust Strip -->
+    <section class="trust-strip" aria-label="Core Guarantees">
+      <div class="container">
+        <div class="trust-grid">
+          <article class="trust-card">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ico-md" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </span>
+            <h3>Trusted Quality</h3>
+            <p>Consistent workmanship and verified standards on every job.</p>
+          </article>
+
+          <article class="trust-card">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ico-md" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </span>
+            <h3>On-Time Arrival</h3>
+            <p>Fast response on Call &amp; WhatsApp with dependable scheduling.</p>
+          </article>
+
+          <article class="trust-card">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ico-md" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </span>
+            <h3>Upfront Pricing</h3>
+            <p>Clear, honest rates shared before work starts with zero hidden fees.</p>
+          </article>
+
+          <article class="trust-card">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="ico-md" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <h3>Direct Support</h3>
+            <p>Speak directly with {{OWNER_NAME}} and our local {{CITY}} team.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial About Section -->
+    <section class="section section-white" id="about">
+      <div class="container about-grid">
+        <div class="about-main">
+          <span class="eyebrow">About {{BUSINESS_NAME}}</span>
+          <h2 class="section-title">Reliable {{CATEGORY}} Built on Local Trust</h2>
+          <p class="about-text">{{ABOUT_TEXT}}</p>
+
+          <div class="about-cta-row">
+            <a href="#services" class="btn btn-brand">View Services</a>
+            <a href="{{MAP_LINK}}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-brand">
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <div class="about-meta-panel">
+          <div class="meta-tile">
+            <span class="meta-label">Led By</span>
+            <strong class="meta-val">{{OWNER_NAME}}</strong>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Service Area</span>
+            <strong class="meta-val">{{CITY}}</strong>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Working Hours</span>
+            <strong class="meta-val">{{WORKING_HOURS}}</strong>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Direct Contact</span>
+            <a href="tel:{{PHONE}}" class="meta-val meta-link">{{PHONE}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Rate Cards Section -->
+    <section class="section section-soft" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Services &amp; Rates</span>
+          <h2 class="section-title">Clear Offerings for Every Requirement</h2>
+          <p class="section-sub">
+            Choose a standard service below or message us on WhatsApp for a tailored estimate.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesContainer">
+          {{SERVICES_HTML}}
+        </div>
+
+        <div class="empty-box" id="servicesEmpty" hidden>
+          <p>Reach out to {{BUSINESS_NAME}} directly for our updated offerings and transparent pricing.</p>
+          <a
+            href="https://wa.me/{{WHATSAPP}}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-brand"
+          >
+            Ask for Rate List on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Gallery Grid Section -->
+    <section class="section section-white" id="gallery">
+      <div class="container">
+        <div class="section-head-split">
+          <div>
+            <span class="eyebrow">Work Showcase</span>
+            <h2 class="section-title">Recent Projects &amp; Setup</h2>
+          </div>
+          <a
+            href="https://wa.me/{{WHATSAPP}}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-brand"
+          >
+            Enquire on WhatsApp
+          </a>
+        </div>
+
+        <div class="gallery-grid" id="galleryContainer">
+          {{GALLERY_IMAGES_HTML}}
+        </div>
+
+        <div class="empty-box" id="galleryEmpty" hidden>
+          <p>Gallery photos are being updated. Message us on WhatsApp to view recent work photos.</p>
+          <a
+            href="https://wa.me/{{WHATSAPP}}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-brand"
+          >
+            Request Work Samples
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Star Customer Reviews Section -->
+    <section class="section section-tinted" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Client Reviews</span>
+          <h2 class="section-title">Rated Highly by Local Customers</h2>
+        </div>
+
+        <div class="reviews-grid" id="reviewsContainer">
+          {{REVIEWS_HTML}}
+        </div>
+
+        <div class="empty-box empty-review" id="reviewsEmpty" hidden>
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>
+            "Very smooth experience from the first WhatsApp message to completion. Honest pricing and reliable follow-through."
+          </p>
+          <strong>&mdash; Local Customer, {{CITY}}</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Google Maps & 1-Click Save Contact Section -->
+    <section class="section section-white" id="contact">
+      <div class="container">
+        <div class="contact-shell">
+          <div class="contact-details">
+            <span class="eyebrow">Contact &amp; Location</span>
+            <h2 class="section-title">Connect with {{BUSINESS_NAME}}</h2>
+            <p class="contact-sub">
+              Visit our location in {{CITY}} or reach out directly by phone or WhatsApp.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <span class="c-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="c-label">Address</span>
+                  <p class="c-val">{{ADDRESS}}</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="c-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="c-label">Working Hours</span>
+                  <p class="c-val">{{WORKING_HOURS}}</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="c-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="ico-sm" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="c-label">Phone / WhatsApp</span>
+                  <a href="tel:{{PHONE}}" class="c-val c-link">{{PHONE}}</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-wrap">{{SOCIAL_LINKS_HTML}}</div>
+          </div>
+
+          <div class="contact-cta-box">
+            <h3>Start a Conversation</h3>
+            <p>Tap any option below for instant booking, directions, or saving our contact card.</p>
+
+            <div class="cta-stack">
+              <a
+                href="https://wa.me/{{WHATSAPP}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-white btn-lg btn-block"
+              >
+                WhatsApp Now
+              </a>
+              <a href="tel:{{PHONE}}" class="btn btn-glass btn-lg btn-block">
+                Call {{PHONE}}
+              </a>
+              <a
+                href="{{MAP_LINK}}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-glass btn-lg btn-block"
+              >
+                Open Google Maps
+              </a>
+              <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="btn btn-glass btn-lg btn-block">
+                1-Click Save Contact (.vcf)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Footer with SavLife Badge -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-col">
+        <div class="footer-brand">{{BUSINESS_NAME}}</div>
+        <p class="footer-copy">{{TAGLINE}}</p>
+        <div class="footer-socials">{{SOCIAL_LINKS_HTML}}</div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-list">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Work Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Reach Us</h4>
+        <ul class="footer-list">
+          <li>{{ADDRESS}}</li>
+          <li>{{WORKING_HOURS}}</li>
+          <li><a href="tel:{{PHONE}}">{{PHONE}}</a></li>
+          <li>
+            <a href="{{MAP_LINK}}" target="_blank" rel="noopener noreferrer">View on Google Maps</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear">2026</span> {{BUSINESS_NAME}}. All rights reserved.</p>
+        <div class="savlife-badge">{{SAVLIFE_BADGE_HTML}}</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Call / WhatsApp Bar -->
+  <div class="mobile-bar" role="region" aria-label="Quick Mobile Contact">
+    <a href="tel:{{PHONE}}" class="mob-btn mob-call">Call Now</a>
+    <a
+      href="https://wa.me/{{WHATSAPP}}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mob-btn mob-wa"
+    >
+      WhatsApp
+    </a>
+  </div>
+
+  <!-- Main Script -->
+  <script src="./script.js"></script>
+</body>
+</html>

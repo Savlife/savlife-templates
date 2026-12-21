@@ -75,9 +75,9 @@
     {
       "slug": "site-sarab-prime",
       "name": "Sarab Prime",
-      "tier": "starter",
-      "tierLabel": "starter",
-      "allowedPlans": [ "starter","growth", "pro"],
+      "tier": "growth",
+      "tierLabel": "Growth",
+      "allowedPlans": ["growth", "pro"],
       "category": "local-shop",
       "categoryLabel": "Local Business & Services",
       "vibe": "Bold & Modern",
@@ -117,6 +117,52 @@
   "desc": "An editorial warm-luxury single-page website featuring a dark topbar, Playfair Display typography, circular hero showcase, scrolling marquee, 4-item trust strip, bento gallery, cream review cards, dark contact panel, and instant Call/WhatsApp actions.",
   "entryPath": "websites/site-atelier-prime/index.html",
   "thumbPath": "websites/site-atelier-prime/thumb.webp"
+},
+{
+  "slug": "site-tinker-pro",
+  "name": "Tinker Craft Pro",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
+  "category": "local-shop",
+  "categoryLabel": "Local Business & Services",
+  "vibe": "Bold & Modern",
+  "isDark": false,
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #0F172A 0%, #2887C8 100%)",
+  "defaultBiz": "Prime Local Works",
+  "sampleTagline": "Fast, transparent, and dependable local service backed by everyday quality.",
+  "sampleServices": [
+    "Standard Inspection & Estimate — ₹199",
+    "Priority On-Site Service — ₹499",
+    "Complete Annual Support Pack"
+  ],
+  "desc": "A bold, high-contrast single-page template featuring a transparent-to-white sticky navbar, full-bleed hero, 4-column trust strip, split-panel work gallery, warm amber review band, Google Maps card, and 1-click Call/WhatsApp/vCard actions.",
+  "entryPath": "websites/site-tinker-pro/index.html",
+  "thumbPath": "websites/site-tinker-pro/thumb.webp"
+},
+  {
+  "slug": "site-nova-craft",
+  "name": "Nova Craft Studio",
+  "tier": "starter",
+  "tierLabel": "Starter",
+  "allowedPlans": ["starter", "growth", "pro"],
+  "category": "home-services",
+  "categoryLabel": "Home & Local Services",
+  "vibe": "Warm & Modern",
+  "isDark": false,
+  "accent": "#0F766E",
+  "gradient": "linear-gradient(125deg, #06282A 0%, #0F766E 100%)",
+  "defaultBiz": "Apex Care Services",
+  "sampleTagline": "Reliable on-site solutions, honest upfront rates, and fast local support.",
+  "sampleServices": [
+    "Inspection & Diagnostic Visit — ₹199",
+    "Standard On-Site Service — ₹499",
+    "Complete Maintenance Package"
+  ],
+  "desc": "A crisp light-editorial single-page template with a clean white navbar, asymmetric full-bleed hero with frosted Quick Service Desk card, overlapping 4-card trust strip, service rate cards, work gallery, 5-star reviews, and 1-click Call/WhatsApp/vCard actions.",
+  "entryPath": "websites/site-nova-craft/index.html",
+  "thumbPath": "websites/site-nova-craft/thumb.webp"
 }
   ]
 }

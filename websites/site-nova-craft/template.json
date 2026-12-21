@@ -1,0 +1,23 @@
+{
+  "slug": "site-nova-craft",
+  "name": "Nova Craft Studio",
+  "tier": "starter",
+  "tierLabel": "Starter",
+  "allowedPlans": ["starter", "growth", "pro"],
+  "category": "home-services",
+  "categoryLabel": "Home & Local Services",
+  "vibe": "Warm & Modern",
+  "isDark": false,
+  "accent": "#0F766E",
+  "gradient": "linear-gradient(125deg, #06282A 0%, #0F766E 100%)",
+  "defaultBiz": "Apex Care Services",
+  "sampleTagline": "Reliable on-site solutions, honest upfront rates, and fast local support.",
+  "sampleServices": [
+    "Inspection & Diagnostic Visit — ₹199",
+    "Standard On-Site Service — ₹499",
+    "Complete Maintenance Package"
+  ],
+  "desc": "A crisp light-editorial single-page template with a clean white navbar, asymmetric full-bleed hero with frosted Quick Service Desk card, overlapping 4-card trust strip, service rate cards, work gallery, 5-star reviews, and 1-click Call/WhatsApp/vCard actions.",
+  "entryPath": "websites/site-nova-craft/index.html",
+  "thumbPath": "websites/site-nova-craft/thumb.webp"
+}

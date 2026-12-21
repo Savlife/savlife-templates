@@ -1,0 +1,23 @@
+{
+  "slug": "site-tinker-pro",
+  "name": "Tinker Craft Pro",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
+  "category": "local-shop",
+  "categoryLabel": "Local Business & Services",
+  "vibe": "Bold & Modern",
+  "isDark": false,
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #0F172A 0%, #2887C8 100%)",
+  "defaultBiz": "Prime Local Works",
+  "sampleTagline": "Fast, transparent, and dependable local service backed by everyday quality.",
+  "sampleServices": [
+    "Standard Inspection & Estimate — ₹199",
+    "Priority On-Site Service — ₹499",
+    "Complete Annual Support Pack"
+  ],
+  "desc": "A bold, high-contrast single-page template featuring a transparent-to-white sticky navbar, full-bleed hero, 4-column trust strip, split-panel work gallery, warm amber review band, Google Maps card, and 1-click Call/WhatsApp/vCard actions.",
+  "entryPath": "websites/site-tinker-pro/index.html",
+  "thumbPath": "websites/site-tinker-pro/thumb.webp"
+}
