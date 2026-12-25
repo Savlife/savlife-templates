@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{{SITE_TITLE}}</title>
+<meta name="description" content="{{TAGLINE}} — {{BUSINESS_NAME}} in {{CITY}}.">
+<meta property="og:title" content="{{SITE_TITLE}}">
+<meta property="og:description" content="{{TAGLINE}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="{{BRAND_COLOR}}">
+<script type="application/ld+json">{{SEO_SCHEMA_JSON}}</script>
+
+<!-- Fonts: Premium rounded sans stack -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- Three.js r170 ES Modules (Zero local vendor bloat for Cloudflare Worker) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body data-mode="room" data-view="3d">
+
+<!-- 3D Spatial Diorama Canvas Stage -->
+<div id="stage" aria-hidden="true"></div>
+
+<!-- Loader Overlay: jab tak 3D room taiyar ho raha hai -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <span class="loader__orb" aria-hidden="true"></span>
+  <span class="loader__txt" id="loaderText">Loading 3D Showroom...</span>
+</div>
+
+<!-- Top Sticky Glass Header: Brand identity + 3D/Scroll controls -->
+<header class="hud-top">
+  <a class="brand" href="#top" id="brandHome" aria-label="{{BUSINESS_NAME}} Home">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="3" width="26" height="26" rx="9" fill="currentColor" opacity="0.14"/>
+        <path d="M16 7l8 4.5v9L16 25l-8-4.5v-9L16 7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M16 16l8-4.5M16 16v9M16 16L8 11.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="brand__txt">
+      <b>{{BUSINESS_NAME}}</b>
+      <span>{{CATEGORY}} · {{CITY}}</span>
+    </span>
+  </a>
+
+  <div class="hud-actions">
+    <button class="pill-btn" id="viewModeBtn" type="button" aria-label="Switch between 3D Room and Overview Page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span id="viewModeLabel">Overview</span>
+    </button>
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Toggle Sound">
+      <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l5-4v13l-5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+    </button>
+    <button class="icon-btn" id="resetBtn" type="button" aria-label="Reset 3D camera view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Floating 3D Hotspots: room ke 5 clickable objects ke liye -->
+<div id="hotspots" aria-label="Interactive 3D room markers">
+  <button class="hotspot is-hidden" type="button" data-open="hero" data-hotspot="hero">
+    <span class="hotspot__key">1</span>
+    <span class="hotspot__txt">About &amp; Story</span>
+  </button>
+  <button class="hotspot is-hidden" type="button" data-open="gallery" data-hotspot="gallery">
+    <span class="hotspot__key">2</span>
+    <span class="hotspot__txt">Work Gallery</span>
+  </button>
+  <button class="hotspot is-hidden" type="button" data-open="cabinet" data-hotspot="cabinet">
+    <span class="hotspot__key">3</span>
+    <span class="hotspot__txt">Services</span>
+  </button>
+  <button class="hotspot is-hidden" type="button" data-open="reviews" data-hotspot="reviews">
+    <span class="hotspot__key">4</span>
+    <span class="hotspot__txt">5★ Reviews</span>
+  </button>
+  <button class="hotspot is-hidden" type="button" data-open="mail" data-hotspot="mail">
+    <span class="hotspot__key">5</span>
+    <span class="hotspot__txt">Contact &amp; Map</span>
+  </button>
+</div>
+
+<!-- 360-Degree Orbit Control Bar: mobile-friendly touch & one-tap rotation -->
+<div class="orbit-bar" id="orbitBar" aria-label="360 degree room view controls">
+  <button class="orbit-btn" id="autoRotateBtn" type="button" aria-pressed="false" title="Auto-rotate 360 degrees">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6L21 8"/>
+      <path d="M21 3v5h-5"/>
+    </svg>
+    <span>360° Spin</span>
+  </button>
+  <span class="orbit-deg" id="orbitDeg" aria-live="off">45°</span>
+  <div class="orbit-angles" role="group" aria-label="Quick camera angles">
+    <button class="angle-chip" type="button" data-angle="45" title="Front Isometric View">Front</button>
+    <button class="angle-chip" type="button" data-angle="135" title="Right Side View">Right</button>
+    <button class="angle-chip" type="button" data-angle="225" title="Back 360 View">Back</button>
+    <button class="angle-chip" type="button" data-angle="315" title="Left Side View">Left</button>
+    <button class="angle-chip" type="button" data-angle="top" title="Top Overview">Top</button>
+  </div>
+</div>
+
+<!-- Room Hint Pill: users ko drag 360° aur tap object guide karne ke liye -->
+<p class="hint" id="hint">
+  <b>Drag to spin 360°</b> · Tap the floor to walk · Tap any glowing object to explore
+</p>
+
+<!-- Bottom 5-Object Dock: saare 5 clickable subjects ka fast access -->
+<nav class="dock" id="dock" aria-label="Room sections">
+  <button class="dock__btn" type="button" data-open="hero">
+    <span class="dock__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3.5"/><path d="M8 2.5l4 3.5 4-3.5" stroke-linecap="round"/></svg>
+    </span>
+    <span>Story</span><kbd>1</kbd>
+  </button>
+  <button class="dock__btn" type="button" data-open="gallery">
+    <span class="dock__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke-linecap="round"/></svg>
+    </span>
+    <span>Gallery</span><kbd>2</kbd>
+  </button>
+  <button class="dock__btn" type="button" data-open="cabinet">
+    <span class="dock__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 9h16M4 15h16"/></svg>
+    </span>
+    <span>Services</span><kbd>3</kbd>
+  </button>
+  <button class="dock__btn" type="button" data-open="reviews">
+    <span class="dock__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z"/></svg>
+    </span>
+    <span>Reviews</span><kbd>4</kbd>
+  </button>
+  <button class="dock__btn" type="button" data-open="mail">
+    <span class="dock__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </span>
+    <span>Contact</span><kbd>5</kbd>
+  </button>
+</nav>
+
+<!-- Back to 3D Room Button: jab koi panel khula ho -->
+<button id="backBtn" type="button" aria-label="Back to 3D Room">
+  <span class="bb-ico" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </span>
+  <span>Back to 3D Room</span>
+  <kbd>Esc</kbd>
+</button>
+
+<!-- Main Content Panels: 3D view me floating glass cards, Overview/Fallback me clean page layout -->
+<main id="top">
+
+  <!-- 01 HERO & STORY: Glowing 3D TV screen ke andar se khulta hai -->
+  <section class="panel panel--hero glass" id="panel-hero" aria-labelledby="hero-title">
+    <div class="hero-media" id="heroMedia">
+      <img src="{{HERO_IMAGE}}" alt="{{BUSINESS_NAME}} — {{CATEGORY}} in {{CITY}}" class="hero-media__img" loading="eager" onerror="this.parentElement.classList.add('is-fallback')">
+      <div class="hero-media__scrim" aria-hidden="true"></div>
+      <div class="hero-media__badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{{CATEGORY}} · {{CITY}}</span>
+      </div>
+    </div>
+
+    <div class="panel__body" data-stagger>
+      <p class="eyebrow">01 · Featured Showroom</p>
+      <h1 class="hero-title panel__head" id="hero-title" tabindex="-1">{{BUSINESS_NAME}}</h1>
+      <p class="hero-tagline">{{TAGLINE}}</p>
+      <p class="hero-about">{{ABOUT_TEXT}}</p>
+
+      <!-- 4-Item Trust Strip: universal SMB trust signals -->
+      <ul class="trust-strip" aria-label="Key highlights">
+        <li class="trust-item">
+          <span class="trust-item__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div><b>Verified Local</b><span>{{CITY}}</span></div>
+        </li>
+        <li class="trust-item">
+          <span class="trust-item__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div><b>Working Hours</b><span>{{WORKING_HOURS}}</span></div>
+        </li>
+        <li class="trust-item">
+          <span class="trust-item__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.8 5.8L21 8.7l-4.5 4.4 1.1 6.4L12 16.4l-5.6 3.1 1.1-6.4L3 8.7l6.2-.9L12 2z"/></svg>
+          </span>
+          <div><b>Top Rated</b><span>Trusted by locals</span></div>
+        </li>
+        <li class="trust-item">
+          <span class="trust-item__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div><b>Owner Led</b><span>{{OWNER_NAME}}</span></div>
+        </li>
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn btn--brand" href="tel:{{PHONE}}" data-track="call_hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.19a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
+        </a>
+        <a class="btn btn--wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-track="whatsapp_hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn--soft" href="{{VCF_DATA_URI}}" download="{{BUSINESS_NAME}}.vcf" data-track="save_contact_hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save Contact
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 WORK GALLERY: Floating rippling 3D frame se connected -->
+  <section class="panel panel--gallery glass" id="panel-gallery" aria-labelledby="gal-title">
+    <div class="panel__body">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">02 · Visual Showcase</p>
+          <h2 class="panel__head" id="gal-title" tabindex="-1">Recent Work &amp; Space</h2>
+          <p class="sec-sub">Tap or hover any photo to ripple it live onto the 3D frame.</p>
+        </div>
+        <button class="btn btn--soft btn--sm" type="button" data-go="cabinet">Explore Services →</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryContainer">
+        {{GALLERY_IMAGES_HTML}}
+      </div>
+      <div class="empty-state" id="galleryEmpty" hidden>
+        <p>Photos will appear here shortly. Reach out on WhatsApp for our latest work samples.</p>
+        <a class="btn btn--wa btn--sm" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-track="whatsapp_gallery_empty">Request Samples</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SERVICES & OFFERINGS: 3D spring drawers cabinet ke saath synced -->
+  <section class="panel panel--cabinet glass" id="panel-cabinet" aria-labelledby="cab-title">
+    <div class="panel__body" data-stagger>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">03 · Offerings &amp; Rates</p>
+          <h2 class="panel__head" id="cab-title" tabindex="-1">Services &amp; Solutions</h2>
+          <p class="sec-sub">Transparent options tailored to your needs in {{CITY}}.</p>
+        </div>
+      </div>
+
+      <div class="services-wrap" id="servicesContainer">
+        {{SERVICES_HTML}}
+      </div>
+      <div class="empty-state" id="servicesEmpty" hidden>
+        <p>Custom quotes available. Message us directly to discuss your requirement.</p>
+        <a class="btn btn--brand btn--sm" href="tel:{{PHONE}}" data-track="call_services_empty">Call for Rates</a>
+      </div>
+
+      <div class="panel-foot-cta">
+        <a class="btn btn--wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-track="whatsapp_services">Ask on WhatsApp</a>
+        <button class="btn btn--soft" type="button" data-go="reviews">Read 5★ Reviews →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 5-STAR REVIEWS: NAYA 5th clickable 3D Star Trophy Pedestal -->
+  <section class="panel panel--reviews glass" id="panel-reviews" aria-labelledby="rev-title">
+    <div class="panel__body" data-stagger>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">04 · Client Trust</p>
+          <h2 class="panel__head" id="rev-title" tabindex="-1">5-Star Reviews &amp; Ratings</h2>
+          <p class="sec-sub">Real feedback from happy clients across {{CITY}}.</p>
+        </div>
+        <div class="rating-pill" aria-label="5 star rating badge">
+          <span class="rating-stars" aria-hidden="true">★★★★★</span>
+          <b>5.0 Verified</b>
+        </div>
+      </div>
+
+      <div class="reviews-wrap" id="reviewsContainer">
+        {{REVIEWS_HTML}}
+      </div>
+      <div class="empty-state" id="reviewsEmpty" hidden>
+        <p>Be the first to share your experience with {{BUSINESS_NAME}}!</p>
+        <a class="btn btn--soft btn--sm" href="{{MAP_LINK}}" target="_blank" rel="noopener" data-track="review_map_empty">Leave a Google Review</a>
+      </div>
+
+      <div class="panel-foot-cta">
+        <a class="btn btn--brand" href="{{MAP_LINK}}" target="_blank" rel="noopener" data-track="google_reviews_link">View on Google Maps</a>
+        <button class="btn btn--soft" type="button" data-go="mail">Visit or Contact →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT, ADDRESS, MAP & VCARD: 3D Mailbox se connected -->
+  <section class="panel panel--mail glass" id="panel-mail" aria-labelledby="mail-title">
+    <div class="panel__body" data-stagger>
+      <p class="eyebrow">05 · Direct Contact</p>
+      <h2 class="panel__head" id="mail-title" tabindex="-1">Visit or Reach {{BUSINESS_NAME}}</h2>
+      <p class="sec-sub">Speak directly with {{OWNER_NAME}} or drop by during working hours.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="contact-card__label">Phone</span>
+          <a class="contact-card__val" href="tel:{{PHONE}}" data-track="call_contact">{{PHONE}}</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card__label">WhatsApp</span>
+          <a class="contact-card__val" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-track="whatsapp_contact">Chat Instantly →</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card__label">Working Hours</span>
+          <span class="contact-card__val">{{WORKING_HOURS}}</span>
+        </div>
+        <div class="contact-card">
+          <span class="contact-card__label">Owner</span>
+          <span class="contact-card__val">{{OWNER_NAME}}</span>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <div class="map-card__info">
+          <span class="map-card__label">Address</span>
+          <p class="map-card__addr">{{ADDRESS}}</p>
+        </div>
+        <div class="map-card__actions">
+          <a class="btn btn--brand btn--sm" href="{{MAP_LINK}}" target="_blank" rel="noopener" data-track="open_map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Google Maps
+          </a>
+          <a class="btn btn--soft btn--sm" href="{{VCF_DATA_URI}}" download="{{BUSINESS_NAME}}.vcf" data-track="save_contact_card">
+            Save Contact (.vcf)
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Message Box: straight WhatsApp par message bhejta hai -->
+      <form class="quick-form" id="quickMsgForm" novalidate>
+        <div class="field">
+          <label for="q-name">Your Name</label>
+          <input id="q-name" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="field">
+          <label for="q-msg">How can we help?</label>
+          <textarea id="q-msg" rows="2" placeholder="Write a short message..." required></textarea>
+        </div>
+        <button class="btn btn--wa" type="submit" id="quickMsgBtn">Send via WhatsApp</button>
+      </form>
+
+      <div class="social-row" id="socialLinks">
+        {{SOCIAL_LINKS_HTML}}
+      </div>
+    </div>
+  </section>
+
+  <!-- Secret Easter Egg Panel: Room ka hidden sprout -->
+  <aside class="panel panel--secret glass" id="panel-secret" aria-labelledby="secret-title">
+    <div class="panel__body" data-stagger>
+      <p class="eyebrow">Hidden Surprise</p>
+      <h2 class="panel__head" id="secret-title" tabindex="-1">You Found the Lucky Sprout!</h2>
+      <p class="sec-sub">Every premium showroom hides one small delight. Tap below to help it bloom.</p>
+      <div class="sprout-grow">
+        <ul class="sprout-meter" aria-hidden="true">
+          <li></li><li></li><li></li>
+          <span id="sproutCount">0 of 3 drops</span>
+        </ul>
+        <button class="btn btn--brand" type="button" id="waterBtn">Water the Sprout</button>
+      </div>
+      <div class="sprout-done" id="sproutDone" hidden>
+        <h3>It Bloomed!</h3>
+        <p>Wishing {{BUSINESS_NAME}} and your visit wonderful success.</p>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- Dark Footer: Overview / Fallback view ke neeche, aur 3D mode me clean bottom bar -->
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <b>{{BUSINESS_NAME}}</b>
+      <span>{{TAGLINE}}</span>
+      <p class="site-footer__addr">{{ADDRESS}} · {{WORKING_HOURS}}</p>
+    </div>
+    <div class="site-footer__links">
+      <a href="tel:{{PHONE}}" data-track="call_footer">{{PHONE}}</a>
+      <a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-track="whatsapp_footer">WhatsApp</a>
+      <a href="{{MAP_LINK}}" target="_blank" rel="noopener" data-track="map_footer">Directions</a>
+      <a href="{{VCF_DATA_URI}}" download="{{BUSINESS_NAME}}.vcf" data-track="vcf_footer">Save Contact</a>
+    </div>
+    <div class="site-footer__social">{{SOCIAL_LINKS_HTML}}</div>
+    <div class="site-footer__badge">
+      <span>© <span id="yrNow">2026</span> {{BUSINESS_NAME}}</span>
+      <span class="savlife-slot">{{SAVLIFE_BADGE_HTML}}</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Mobile Bottom Action Bar: Call + WhatsApp + Save Contact -->
+<nav class="mobile-cta" aria-label="Quick contact actions">
+  <a class="mcta mcta--call" href="tel:{{PHONE}}" data-track="call_mobile_bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.19a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92z"/></svg>
+    <span>Call</span>
+  </a>
+  <a class="mcta mcta--wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener" data-track="whatsapp_mobile_bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a class="mcta mcta--vcf" href="{{VCF_DATA_URI}}" download="{{BUSINESS_NAME}}.vcf" data-track="vcf_mobile_bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+    <span>Save</span>
+  </a>
+</nav>
+
+<!-- Vanilla IIFE App + 3D Diorama Engine -->
+<script src="script.js"></script>
+
+<!-- Three.js Module Bootstrapper: CDN se Three.js + OrbitControls + RoundedBoxGeometry load karta hai -->
+<script type="module">
+  try {
+    const THREE = await import('three');
+    const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+    window.THREE_DIORAMA = Object.assign({}, THREE, { OrbitControls, RoundedBoxGeometry });
+    if (typeof window.SavLifeDioramaBoot === 'function') {
+      window.SavLifeDioramaBoot(window.THREE_DIORAMA);
+    }
+  } catch (err) {
+    console.warn('3D engine fallback:', err);
+    if (typeof window.SavLifeDioramaFallback === 'function') {
+      window.SavLifeDioramaFallback('cdn');
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "slug": "site-spatial-diorama-growth",
+  "name": "Spatial Diorama 3D Growth",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth","pro"],
+  "category": "studio-pro",
+  "categoryLabel": "Premium 3D & Interactive",
+  "vibe": "Playful 3D & Ultra-Premium",
+  "isDark": false,
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 55%, #FFD1DC 100%)",
+  "defaultBiz": "Apex Studio & Services",
+  "sampleTagline": "Explore our space in interactive 360° 3D",
+  "sampleServices": [
+    "Signature Consultation & Planning",
+    "Premium On-Site Service",
+    "Custom Packages & Quotes",
+    "Priority Support & Follow-Up"
+  ],
+  "desc": "Ultra-premium Pro template featuring a full 360-degree rotatable 3D room, 5 clickable objects (Story TV, Gallery Frame, Services Cabinet, 5-Star Review Trophy & Contact Mailbox), mobile touch orbit, and instant fallback scroll view.",
+  "entryPath": "websites/site-spatial-diorama-pro/index.html",
+  "thumbPath": "websites/site-spatial-diorama-pro/thumb.webp"
+}
