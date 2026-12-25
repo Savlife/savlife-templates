@@ -1,0 +1,24 @@
+{
+  "slug": "site-clearline-basic",
+  "name": "Clearline Basic",
+  "tier": "starter",
+  "tierLabel": "Starter",
+  "allowedPlans": ["starter", "growth", "pro"],
+  "category": "local-business",
+  "categoryLabel": "Local Businesses & Services",
+  "vibe": "Simple & Clean",
+  "isDark": false,
+  "accent": "#DC2626",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Sharma Services & Co.",
+  "sampleTagline": "Fast, dependable service with clear pricing and direct phone support.",
+  "sampleServices": [
+    "Basic Consultation — ₹299",
+    "Standard Service — ₹799",
+    "Priority Visit — ₹1,299",
+    "Full Package — ₹1,999"
+  ],
+  "desc": "A lightweight, flat, no-clutter Starter website template with a compact hero, clean 4-item trust strip, services, gallery, reviews, Save Contact (.vcf), and mobile Call/WhatsApp bar for every plan.",
+  "entryPath": "websites/site-clearline-basic/index.html",
+  "thumbPath": "websites/site-clearline-basic/thumb.webp"
+}

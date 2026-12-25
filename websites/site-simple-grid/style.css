@@ -1,0 +1,807 @@
+/* =========================================================
+   SavLife Theme Tokens (Simple Grid - Starter Friendly)
+   ========================================================= */
+:root {
+  --brand: {{BRAND_COLOR}};
+  --brand-ink: #0F172A;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --text-soft: #475569;
+  --border: #E2E8F0;
+  --wa-green: #16A34A;
+  --wa-green-dark: #15803D;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --brand-tint: color-mix(in srgb, var(--brand) 10%, #FFFFFF);
+  --brand-dark: color-mix(in srgb, var(--brand) 85%, #000000);
+}
+
+/* Reset aur strict zero overflow (360px safe) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--surface);
+  color: var(--brand-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  padding-bottom: 68px;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.6vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sg-skip {
+  position: fixed;
+  left: 12px;
+  top: 10px;
+  z-index: 200;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  transform: translateY(-200%);
+}
+
+.sg-skip:focus {
+  transform: translateY(0);
+}
+
+.sg-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 4vw, 24px);
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.sg-btn-compact {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+
+.sg-btn-full {
+  width: 100%;
+}
+
+.sg-btn-primary {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.sg-btn-primary:hover {
+  background: var(--brand-dark);
+}
+
+.sg-btn-wa {
+  background: var(--wa-green);
+  color: #FFFFFF;
+}
+
+.sg-btn-wa:hover {
+  background: var(--wa-green-dark);
+}
+
+.sg-btn-outline {
+  background: var(--surface);
+  color: var(--brand-ink);
+  border-color: var(--border);
+}
+
+.sg-btn-outline:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* =========================================================
+   Sticky Header
+   ========================================================= */
+.sg-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.sg-header-row {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sg-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sg-logo-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sg-logo-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sg-nav {
+  display: none;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.sg-nav a:hover {
+  color: var(--brand);
+}
+
+@media (min-width: 760px) {
+  .sg-nav {
+    display: flex;
+  }
+}
+
+/* =========================================================
+   Compact Centered Hero Banner
+   ========================================================= */
+.sg-hero-outer {
+  padding-top: 18px;
+}
+
+.sg-hero-banner {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--brand);
+  min-height: clamp(270px, 42vw, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sg-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sg-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.56),
+    rgba(15, 23, 42, 0.78)
+  );
+}
+
+.sg-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px);
+  max-width: 720px;
+  color: #FFFFFF;
+}
+
+.sg-chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.sg-hero-content h1 {
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.sg-hero-sub {
+  font-size: clamp(0.96rem, 1.8vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 auto 20px;
+  max-width: 56ch;
+}
+
+.sg-hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* =========================================================
+   4-Item Trust Pill Strip
+   ========================================================= */
+.sg-trust-wrap {
+  padding-block: 18px;
+}
+
+.sg-trust-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .sg-trust-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .sg-trust-row {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+}
+
+.sg-trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brand-ink);
+  min-width: 0;
+}
+
+.sg-trust-pill svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.sg-trust-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Sections & Headings
+   ========================================================= */
+.sg-section {
+  padding-block: clamp(36px, 5vw, 60px);
+}
+
+.sg-alt {
+  background: var(--surface-2);
+  border-block: 1px solid var(--border);
+}
+
+.sg-sec-head {
+  margin-bottom: 22px;
+}
+
+.sg-sec-head p {
+  color: var(--text-soft);
+  margin-top: 6px;
+  font-size: 0.96rem;
+}
+
+.sg-sec-head-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .sg-sec-head-inline {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.sg-fallback-box {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================================================
+   Services Flat Cards ({{SERVICES_HTML}})
+   ========================================================= */
+.sg-services-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 620px) {
+  .sg-services-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .sg-services-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sg-services-list > * {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sg-services-list > *:hover {
+  border-color: var(--brand);
+}
+
+.sg-services-list p {
+  color: var(--text-soft);
+  font-size: 0.93rem;
+}
+
+.sg-services-list .price,
+.sg-services-list [class*="price"],
+.sg-services-list [class*="rate"] {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* =========================================================
+   About Box
+   ========================================================= */
+.sg-about-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .sg-about-box {
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: 32px;
+  }
+}
+
+.sg-about-copy {
+  color: var(--text-soft);
+  margin-top: 10px;
+  line-height: 1.68;
+  white-space: pre-line;
+}
+
+.sg-owner-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sg-owner-label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sg-owner-name {
+  font-size: 1.12rem;
+}
+
+.sg-owner-city {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   Gallery Grid ({{GALLERY_IMAGES_HTML}})
+   ========================================================= */
+.sg-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .sg-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+}
+
+.sg-gallery-grid > * {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  aspect-ratio: 4 / 3;
+}
+
+.sg-gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   Reviews Grid ({{REVIEWS_HTML}})
+   ========================================================= */
+.sg-stars-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  align-self: flex-start;
+}
+
+.sg-stars-badge span {
+  color: #F59E0B;
+  letter-spacing: 1px;
+}
+
+.sg-reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .sg-reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .sg-reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.sg-reviews-grid > * {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Contact Info + WhatsApp Quick Form
+   ========================================================= */
+.sg-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .sg-contact-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+.sg-info-card,
+.sg-form-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(18px, 3vw, 24px);
+  background: var(--surface);
+}
+
+.sg-info-card h2 {
+  margin-bottom: 16px;
+}
+
+.sg-info-item {
+  margin-bottom: 14px;
+}
+
+.sg-info-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.sg-inline-link {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.sg-info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.sg-form-card h3 {
+  margin-bottom: 4px;
+}
+
+.sg-form-hint {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+
+.sg-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.sg-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--brand-ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.sg-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--brand-tint);
+}
+
+.sg-textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+.sg-form-err {
+  color: #DC2626;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* =========================================================
+   Dark Footer ({{SOCIAL_LINKS_HTML}} & {{SAVLIFE_BADGE_HTML}})
+   ========================================================= */
+.sg-footer {
+  background: #0F172A;
+  color: #E2E8F0;
+  padding-block: 32px 24px;
+}
+
+.sg-footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+@media (min-width: 680px) {
+  .sg-footer-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.sg-footer-brand {
+  font-size: 1.15rem;
+  color: #FFFFFF;
+}
+
+.sg-footer-meta {
+  font-size: 0.86rem;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+.sg-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sg-social-row a {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+}
+
+.sg-social-row a:hover {
+  background: var(--brand);
+}
+
+.sg-footer-bottom {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #94A3B8;
+}
+
+@media (min-width: 680px) {
+  .sg-footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* =========================================================
+   Mobile Sticky Bottom Call / WhatsApp Bar
+   ========================================================= */
+.sg-mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .sg-mobile-bar {
+    display: none;
+  }
+}
+
+.sg-mbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.sg-mbar-call {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+.sg-mbar-wa {
+  background: var(--wa-green);
+  color: #FFFFFF;
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "site-simple-grid",
+  "name": "Simple Grid",
+  "tier": "starter",
+  "tierLabel": "Starter",
+  "allowedPlans": ["starter", "growth", "pro"],
+  "category": "local-shop",
+  "categoryLabel": "Local Business & Services",
+  "vibe": "Clean & Practical",
+  "isDark": false,
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Bharat Local Works",
+  "sampleTagline": "Reliable local services with clear rates, quick response, and easy WhatsApp booking.",
+  "sampleServices": [
+    {
+      "name": "Basic Service Visit",
+      "price": "₹299",
+      "desc": "Quick inspection and straightforward estimate before work starts."
+    },
+    {
+      "name": "Standard Package",
+      "price": "₹799",
+      "desc": "Complete everyday service handled promptly by experienced staff."
+    },
+    {
+      "name": "Same-Day Support",
+      "price": "₹499",
+      "desc": "Fast local assistance whenever you need urgent help."
+    }
+  ],
+  "desc": "A lightweight, practical single-page template with a clean banner hero, trust pills, flat service cards, gallery, reviews, WhatsApp enquiry form, and sticky Call/WhatsApp bar for any local business.",
+  "entryPath": "websites/site-simple-grid/index.html",
+  "thumbPath": "websites/site-simple-grid/thumb.webp"
+}

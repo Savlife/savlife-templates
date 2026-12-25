@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Basic page metadata aur responsive viewport -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="{{BRAND_COLOR}}" />
+
+  <!-- SEO aur social preview tags -->
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{BUSINESS_NAME}} — {{CATEGORY}} in {{CITY}}. {{TAGLINE}}" />
+  <meta property="og:title" content="{{SITE_TITLE}}" />
+  <meta property="og:description" content="{{TAGLINE}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{SITE_TITLE}}" />
+  <meta name="twitter:description" content="{{TAGLINE}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE}}" />
+
+  <!-- Clean readable Google Font: Plus Jakarta Sans (SIL OFL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data Schema (SavLife compiler inject karega) -->
+  <script type="application/ld+json">{{SEO_SCHEMA_JSON}}</script>
+</head>
+<body id="page-top">
+  <!-- Keyboard users ke liye skip link -->
+  <a class="sg-skip" href="#sg-main">Skip to content</a>
+
+  <!-- Simple white sticky top bar -->
+  <header class="sg-header" id="sg-header">
+    <div class="sg-wrap sg-header-row">
+      <a class="sg-logo" href="#page-top" aria-label="{{BUSINESS_NAME}} home">
+        <span class="sg-logo-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <span class="sg-logo-name">{{BUSINESS_NAME}}</span>
+      </a>
+
+      <nav class="sg-nav" aria-label="Main navigation">
+        <a href="#sg-services">Services</a>
+        <a href="#sg-about">About</a>
+        <a href="#sg-gallery">Gallery</a>
+        <a href="#sg-contact">Contact</a>
+      </nav>
+
+      <a class="sg-btn sg-btn-primary sg-btn-compact sg-header-call" href="tel:{{PHONE}}" data-sg-track="call_click">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 2 2.3Z"/></svg>
+        <span>Call Now</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="sg-main">
+    <!-- Compact full-bleed centered hero banner with gradient scrim -->
+    <section class="sg-hero-outer sg-wrap" aria-labelledby="sg-hero-heading">
+      <div class="sg-hero-banner">
+        <img
+          class="sg-hero-bg"
+          src="{{HERO_IMAGE}}"
+          alt="{{BUSINESS_NAME}} — {{CATEGORY}} in {{CITY}}"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="sg-hero-shade" aria-hidden="true"></div>
+        <div class="sg-hero-content">
+          <span class="sg-chip">{{CATEGORY}} &middot; {{CITY}}</span>
+          <h1 id="sg-hero-heading">{{BUSINESS_NAME}}</h1>
+          <p class="sg-hero-sub">{{TAGLINE}}</p>
+          <div class="sg-hero-btns">
+            <a class="sg-btn sg-btn-wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" data-sg-track="whatsapp_click">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+              <span>WhatsApp Us</span>
+            </a>
+            <a class="sg-btn sg-btn-primary" href="tel:{{PHONE}}" data-sg-track="call_click">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 2 2.3Z"/></svg>
+              <span>Call Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-item trust pill strip -->
+    <section class="sg-wrap sg-trust-wrap" aria-label="Key business highlights">
+      <div class="sg-trust-row">
+        <div class="sg-trust-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Verified Local Business</span>
+        </div>
+        <div class="sg-trust-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>{{WORKING_HOURS}}</span>
+        </div>
+        <div class="sg-trust-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/></svg>
+          <span>Fast Direct Response</span>
+        </div>
+        <div class="sg-trust-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+          <span>Trusted in {{CITY}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services / Rate cards section -->
+    <section class="sg-section" id="sg-services" aria-labelledby="sg-services-title">
+      <div class="sg-wrap">
+        <div class="sg-sec-head">
+          <h2 id="sg-services-title">Our Services</h2>
+          <p>Simple, clear options with honest pricing for your everyday needs.</p>
+        </div>
+
+        <div class="sg-services-list" id="sg-services-box">
+          {{SERVICES_HTML}}
+        </div>
+
+        <!-- Empty state fallback agar SERVICES_HTML blank ho -->
+        <div class="sg-fallback-box" id="sg-services-empty" hidden>
+          <p>Need pricing or service details? Send us a quick WhatsApp message.</p>
+          <a class="sg-btn sg-btn-primary sg-btn-compact" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" data-sg-track="whatsapp_click">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Owner summary strip -->
+    <section class="sg-section sg-alt" id="sg-about" aria-labelledby="sg-about-title">
+      <div class="sg-wrap sg-about-box">
+        <div>
+          <h2 id="sg-about-title">About {{BUSINESS_NAME}}</h2>
+          <p class="sg-about-copy">{{ABOUT_TEXT}}</p>
+        </div>
+        <div class="sg-owner-box">
+          <span class="sg-owner-label">Managed by</span>
+          <strong class="sg-owner-name">{{OWNER_NAME}}</strong>
+          <span class="sg-owner-city">{{CATEGORY}} &middot; {{CITY}}</span>
+          <a class="sg-btn sg-btn-outline sg-btn-compact" href="{{VCF_DATA_URI}}" download="{{BUSINESS_NAME}}.vcf" data-sg-track="vcf_save">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span>Save Contact (.vcf)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work gallery section -->
+    <section class="sg-section" id="sg-gallery" aria-labelledby="sg-gallery-title">
+      <div class="sg-wrap">
+        <div class="sg-sec-head">
+          <h2 id="sg-gallery-title">Photo Gallery</h2>
+          <p>Snapshots from our recent work and setup.</p>
+        </div>
+
+        <div class="sg-gallery-grid" id="sg-gallery-box">
+          {{GALLERY_IMAGES_HTML}}
+        </div>
+
+        <!-- Empty state fallback agar GALLERY_IMAGES_HTML blank ho -->
+        <div class="sg-fallback-box" id="sg-gallery-empty" hidden>
+          <p>Photos will be added soon. Contact us on WhatsApp to see recent samples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer reviews section -->
+    <section class="sg-section sg-alt" id="sg-reviews" aria-labelledby="sg-reviews-title">
+      <div class="sg-wrap">
+        <div class="sg-sec-head sg-sec-head-inline">
+          <div>
+            <h2 id="sg-reviews-title">Customer Reviews</h2>
+            <p>Feedback from people we've served in {{CITY}}.</p>
+          </div>
+          <div class="sg-stars-badge" aria-label="5 star rating">
+            <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <strong>Top Rated</strong>
+          </div>
+        </div>
+
+        <div class="sg-reviews-grid" id="sg-reviews-box">
+          {{REVIEWS_HTML}}
+        </div>
+
+        <div class="sg-fallback-box" id="sg-reviews-empty" hidden>
+          <p>Thank you for supporting {{BUSINESS_NAME}}.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Google Map Link + WhatsApp Enquiry Form -->
+    <section class="sg-section" id="sg-contact" aria-labelledby="sg-contact-title">
+      <div class="sg-wrap sg-contact-grid">
+        <div class="sg-info-card">
+          <h2 id="sg-contact-title">Visit or Reach Us</h2>
+          <div class="sg-info-item">
+            <span class="sg-info-label">Address</span>
+            <p>{{ADDRESS}}, {{CITY}}</p>
+          </div>
+          <div class="sg-info-item">
+            <span class="sg-info-label">Hours</span>
+            <p>{{WORKING_HOURS}}</p>
+          </div>
+          <div class="sg-info-item">
+            <span class="sg-info-label">Phone</span>
+            <p><a class="sg-inline-link" href="tel:{{PHONE}}" data-sg-track="call_click">{{PHONE}}</a></p>
+          </div>
+          <div class="sg-info-actions">
+            <a class="sg-btn sg-btn-primary" href="{{MAP_LINK}}" target="_blank" rel="noopener noreferrer" data-sg-track="map_click">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>Google Maps</span>
+            </a>
+            <a class="sg-btn sg-btn-outline" href="{{VCF_DATA_URI}}" download="{{BUSINESS_NAME}}.vcf" data-sg-track="vcf_save">
+              <span>Save Contact</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Zero-backend WhatsApp enquiry form -->
+        <form class="sg-form-card" id="sg-wa-form" data-wa="{{WHATSAPP}}" data-biz="{{BUSINESS_NAME}}" novalidate>
+          <h3>Send Quick Enquiry</h3>
+          <p class="sg-form-hint">Your message opens directly inside WhatsApp.</p>
+
+          <label class="sg-label" for="sg-name">Your Name</label>
+          <input class="sg-input" type="text" id="sg-name" name="name" placeholder="Enter your name" autocomplete="name" required />
+
+          <label class="sg-label" for="sg-phone">Phone Number</label>
+          <input class="sg-input" type="tel" id="sg-phone" name="phone" placeholder="Mobile number" inputmode="tel" autocomplete="tel" required />
+
+          <label class="sg-label" for="sg-message">Message</label>
+          <textarea class="sg-input sg-textarea" id="sg-message" name="message" rows="3" placeholder="How can we help you?" required></textarea>
+
+          <p class="sg-form-err" id="sg-form-err" role="alert" hidden></p>
+
+          <button type="submit" class="sg-btn sg-btn-wa sg-btn-full">
+            <span>Send on WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark footer with social links & SavLife badge -->
+  <footer class="sg-footer">
+    <div class="sg-wrap sg-footer-top">
+      <div>
+        <strong class="sg-footer-brand">{{BUSINESS_NAME}}</strong>
+        <p class="sg-footer-meta">{{CATEGORY}} &middot; {{CITY}}</p>
+      </div>
+      <div class="sg-social-row" id="sg-social-box">
+        {{SOCIAL_LINKS_HTML}}
+      </div>
+    </div>
+    <div class="sg-wrap sg-footer-bottom">
+      <p>&copy; <span id="sg-year">2026</span> {{BUSINESS_NAME}}. All rights reserved.</p>
+      <div class="sg-badge-wrap">
+        {{SAVLIFE_BADGE_HTML}}
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bottom Call / WhatsApp bar -->
+  <div class="sg-mobile-bar" role="region" aria-label="Quick contact">
+    <a class="sg-mbar-btn sg-mbar-call" href="tel:{{PHONE}}" data-sg-track="call_click_bar">Call Now</a>
+    <a class="sg-mbar-btn sg-mbar-wa" href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener noreferrer" data-sg-track="whatsapp_click_bar">WhatsApp</a>
+  </div>
+
+  <!-- Safe vanilla JS -->
+  <script src="script.js" defer></script>
+</body>
+</html>

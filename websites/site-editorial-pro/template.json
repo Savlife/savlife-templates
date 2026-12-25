@@ -1,0 +1,35 @@
+{
+  "slug": "site-editorial-pro",
+  "name": "Editorial Pro",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
+  "category": "local-shop",
+  "categoryLabel": "Local Business & Services",
+  "vibe": "Modern & Editorial",
+  "isDark": false,
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Apex Local Studio",
+  "sampleTagline": "Thoughtful service, clear pricing, and quick local support whenever you need us.",
+  "sampleServices": [
+    {
+      "name": "Standard Consultation",
+      "price": "₹499",
+      "desc": "Detailed assessment and clear recommendations tailored to your requirement."
+    },
+    {
+      "name": "Complete Service Package",
+      "price": "₹1,499",
+      "desc": "End-to-end execution with timely updates and dependable after-support."
+    },
+    {
+      "name": "Priority Support Visit",
+      "price": "₹899",
+      "desc": "Fast-track scheduling for urgent local requirements and quick turnaround."
+    }
+  ],
+  "desc": "A clean, editorial single-page template with bold typography, rounded hero imagery, trust highlights, service cards, gallery, reviews, WhatsApp enquiry form, and one-tap Call/WhatsApp actions for any local business.",
+  "entryPath": "websites/site-editorial-pro/index.html",
+  "thumbPath": "websites/site-editorial-pro/thumb.webp"
+}

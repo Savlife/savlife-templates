@@ -27,73 +27,192 @@
       "thumbPath": "websites/site-sarab-prime/thumb.webp"
     },
     {
-  "slug": "site-atelier-prime",
-  "name": "Atelier Prime",
-  "tier": "growth",
-  "tierLabel": "Growth",
-  "allowedPlans": ["growth", "pro"],
-  "category": "local-shop",
-  "categoryLabel": "Local Business & Services",
-  "vibe": "Warm & Editorial",
-  "isDark": false,
-  "accent": "#13295E",
-  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
-  "defaultBiz": "Apex Local Solutions",
-  "sampleTagline": "Reliable, transparent, and fast local service crafted with everyday care.",
-  "sampleServices": [
-    "Standard Consultation & Inspection",
-    "Priority On-Site Service",
-    "Annual Maintenance & Support"
-  ],
-  "desc": "An editorial warm-luxury single-page website featuring a dark topbar, Playfair Display typography, circular hero showcase, scrolling marquee, 4-item trust strip, bento gallery, cream review cards, dark contact panel, and instant Call/WhatsApp actions.",
-  "entryPath": "websites/site-atelier-prime/index.html",
-  "thumbPath": "websites/site-atelier-prime/thumb.webp"
-},
-{
-  "slug": "site-tinker-pro",
-  "name": "Tinker Craft Pro",
-  "tier": "growth",
-  "tierLabel": "Growth",
-  "allowedPlans": ["growth", "pro"],
-  "category": "local-shop",
-  "categoryLabel": "Local Business & Services",
-  "vibe": "Bold & Modern",
-  "isDark": false,
-  "accent": "#13295E",
-  "gradient": "linear-gradient(135deg, #0F172A 0%, #2887C8 100%)",
-  "defaultBiz": "Prime Local Works",
-  "sampleTagline": "Fast, transparent, and dependable local service backed by everyday quality.",
-  "sampleServices": [
-    "Standard Inspection & Estimate — ₹199",
-    "Priority On-Site Service — ₹499",
-    "Complete Annual Support Pack"
-  ],
-  "desc": "A bold, high-contrast single-page template featuring a transparent-to-white sticky navbar, full-bleed hero, 4-column trust strip, split-panel work gallery, warm amber review band, Google Maps card, and 1-click Call/WhatsApp/vCard actions.",
-  "entryPath": "websites/site-tinker-pro/index.html",
-  "thumbPath": "websites/site-tinker-pro/thumb.webp"
-},
+      "slug": "site-atelier-prime",
+      "name": "Atelier Prime",
+      "tier": "growth",
+      "tierLabel": "Growth",
+      "allowedPlans": ["growth", "pro"],
+      "category": "local-shop",
+      "categoryLabel": "Local Business & Services",
+      "vibe": "Warm & Editorial",
+      "isDark": false,
+      "accent": "#13295E",
+      "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+      "defaultBiz": "Apex Local Solutions",
+      "sampleTagline": "Reliable, transparent, and fast local service crafted with everyday care.",
+      "sampleServices": [
+        "Standard Consultation & Inspection",
+        "Priority On-Site Service",
+        "Annual Maintenance & Support"
+      ],
+      "desc": "An editorial warm-luxury single-page website featuring a dark topbar, Playfair Display typography, circular hero showcase, scrolling marquee, 4-item trust strip, bento gallery, cream review cards, dark contact panel, and instant Call/WhatsApp actions.",
+      "entryPath": "websites/site-atelier-prime/index.html",
+      "thumbPath": "websites/site-atelier-prime/thumb.webp"
+    },
+    {
+      "slug": "site-tinker-pro",
+      "name": "Tinker Craft Pro",
+      "tier": "growth",
+      "tierLabel": "Growth",
+      "allowedPlans": ["growth", "pro"],
+      "category": "local-shop",
+      "categoryLabel": "Local Business & Services",
+      "vibe": "Bold & Modern",
+      "isDark": false,
+      "accent": "#13295E",
+      "gradient": "linear-gradient(135deg, #0F172A 0%, #2887C8 100%)",
+      "defaultBiz": "Prime Local Works",
+      "sampleTagline": "Fast, transparent, and dependable local service backed by everyday quality.",
+      "sampleServices": [
+        "Standard Inspection & Estimate — ₹199",
+        "Priority On-Site Service — ₹499",
+        "Complete Annual Support Pack"
+      ],
+      "desc": "A bold, high-contrast single-page template featuring a transparent-to-white sticky navbar, full-bleed hero, 4-column trust strip, split-panel work gallery, warm amber review band, Google Maps card, and 1-click Call/WhatsApp/vCard actions.",
+      "entryPath": "websites/site-tinker-pro/index.html",
+      "thumbPath": "websites/site-tinker-pro/thumb.webp"
+    },
+    {
+      "slug": "site-nova-craft",
+      "name": "Nova Craft Studio",
+      "tier": "starter",
+      "tierLabel": "Starter",
+      "allowedPlans": ["starter", "growth", "pro"],
+      "category": "home-services",
+      "categoryLabel": "Home & Local Services",
+      "vibe": "Warm & Modern",
+      "isDark": false,
+      "accent": "#0F766E",
+      "gradient": "linear-gradient(125deg, #06282A 0%, #0F766E 100%)",
+      "defaultBiz": "Apex Care Services",
+      "sampleTagline": "Reliable on-site solutions, honest upfront rates, and fast local support.",
+      "sampleServices": [
+        "Inspection & Diagnostic Visit — ₹199",
+        "Standard On-Site Service — ₹499",
+        "Complete Maintenance Package"
+      ],
+      "desc": "A crisp light-editorial single-page template with a clean white navbar, asymmetric full-bleed hero with frosted Quick Service Desk card, overlapping 4-card trust strip, service rate cards, work gallery, 5-star reviews, and 1-click Call/WhatsApp/vCard actions.",
+      "entryPath": "websites/site-nova-craft/index.html",
+      "thumbPath": "websites/site-nova-craft/thumb.webp"
+    },
+    {
+    "slug": "site-editorial-pro",
+    "name": "Editorial Pro",
+    "tier": "growth",
+    "tierLabel": "Growth",
+    "allowedPlans": ["growth", "pro"],
+    "category": "local-shop",
+    "categoryLabel": "Local Business & Services",
+    "vibe": "Modern & Editorial",
+    "isDark": false,
+    "accent": "#13295E",
+    "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+    "defaultBiz": "Apex Local Studio",
+    "sampleTagline": "Thoughtful service, clear pricing, and quick local support whenever you need us.",
+    "sampleServices": [
+      {
+        "name": "Standard Consultation",
+        "price": "₹499",
+        "desc": "Detailed assessment and clear recommendations tailored to your requirement."
+      },
+      {
+        "name": "Complete Service Package",
+        "price": "₹1,499",
+        "desc": "End-to-end execution with timely updates and dependable after-support."
+      },
+      {
+        "name": "Priority Support Visit",
+        "price": "₹899",
+        "desc": "Fast-track scheduling for urgent local requirements and quick turnaround."
+      }
+    ],
+    "desc": "A clean, editorial single-page template with bold typography, rounded hero imagery, trust highlights, service cards, gallery, reviews, WhatsApp enquiry form, and one-tap Call/WhatsApp actions for any local business.",
+    "entryPath": "websites/site-editorial-pro/index.html",
+  " thumbPath": "websites/site-editorial-pro/thumb.webp"
+  },
   {
-  "slug": "site-nova-craft",
-  "name": "Nova Craft Studio",
+  "slug": "site-simple-grid",
+  "name": "Simple Grid",
   "tier": "starter",
   "tierLabel": "Starter",
   "allowedPlans": ["starter", "growth", "pro"],
-  "category": "home-services",
-  "categoryLabel": "Home & Local Services",
-  "vibe": "Warm & Modern",
+  "category": "local-shop",
+  "categoryLabel": "Local Business & Services",
+  "vibe": "Clean & Practical",
   "isDark": false,
-  "accent": "#0F766E",
-  "gradient": "linear-gradient(125deg, #06282A 0%, #0F766E 100%)",
-  "defaultBiz": "Apex Care Services",
-  "sampleTagline": "Reliable on-site solutions, honest upfront rates, and fast local support.",
+  "accent": "#13295E",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Bharat Local Works",
+  "sampleTagline": "Reliable local services with clear rates, quick response, and easy WhatsApp booking.",
   "sampleServices": [
-    "Inspection & Diagnostic Visit — ₹199",
-    "Standard On-Site Service — ₹499",
-    "Complete Maintenance Package"
+    {
+      "name": "Basic Service Visit",
+      "price": "₹299",
+      "desc": "Quick inspection and straightforward estimate before work starts."
+    },
+    {
+      "name": "Standard Package",
+      "price": "₹799",
+      "desc": "Complete everyday service handled promptly by experienced staff."
+    },
+    {
+      "name": "Same-Day Support",
+      "price": "₹499",
+      "desc": "Fast local assistance whenever you need urgent help."
+    }
   ],
-  "desc": "A crisp light-editorial single-page template with a clean white navbar, asymmetric full-bleed hero with frosted Quick Service Desk card, overlapping 4-card trust strip, service rate cards, work gallery, 5-star reviews, and 1-click Call/WhatsApp/vCard actions.",
-  "entryPath": "websites/site-nova-craft/index.html",
-  "thumbPath": "websites/site-nova-craft/thumb.webp"
+  "desc": "A lightweight, practical single-page template with a clean banner hero, trust pills, flat service cards, gallery, reviews, WhatsApp enquiry form, and sticky Call/WhatsApp bar for any local business.",
+  "entryPath": "websites/site-simple-grid/index.html",
+  "thumbPath": "websites/site-simple-grid/thumb.webp"
+},
+{
+  "slug": "site-horizon-studio",
+  "name": "Horizon Studio",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
+  "category": "local-business",
+  "categoryLabel": "Local Businesses & Agencies",
+  "vibe": "Airy & Trustworthy",
+  "isDark": false,
+  "accent": "#DC2626",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Verma Advisory & Services",
+  "sampleTagline": "Reliable local expertise, transparent pricing, and fast support right in your city.",
+  "sampleServices": [
+    "Standard Consultation — ₹499",
+    "Priority On-Site Visit — ₹999",
+    "Complete Service Package — ₹2,499",
+    "Annual Support Plan — ₹5,999"
+  ],
+  "desc": "An airy, full-bleed single-page template with a floating trust strip, crisp service cards, work gallery, 5-star reviews, 1-click Save Contact (.vcf), and mobile Call/WhatsApp bar built for any Indian SMB.",
+  "entryPath": "websites/site-horizon-studio/index.html",
+  "thumbPath": "websites/site-horizon-studio/thumb.webp"
+},
+{
+  "slug": "site-clearline-basic",
+  "name": "Clearline Basic",
+  "tier": "starter",
+  "tierLabel": "Starter",
+  "allowedPlans": ["starter", "growth", "pro"],
+  "category": "local-business",
+  "categoryLabel": "Local Businesses & Services",
+  "vibe": "Simple & Clean",
+  "isDark": false,
+  "accent": "#DC2626",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Sharma Services & Co.",
+  "sampleTagline": "Fast, dependable service with clear pricing and direct phone support.",
+  "sampleServices": [
+    "Basic Consultation — ₹299",
+    "Standard Service — ₹799",
+    "Priority Visit — ₹1,299",
+    "Full Package — ₹1,999"
+  ],
+  "desc": "A lightweight, flat, no-clutter Starter website template with a compact hero, clean 4-item trust strip, services, gallery, reviews, Save Contact (.vcf), and mobile Call/WhatsApp bar for every plan.",
+  "entryPath": "websites/site-clearline-basic/index.html",
+  "thumbPath": "websites/site-clearline-basic/thumb.webp"
 }
+    
   ]
 }

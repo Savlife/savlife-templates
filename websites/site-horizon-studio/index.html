@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta aur SEO Setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{SITE_TITLE}}</title>
+  <meta name="description" content="{{TAGLINE}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{SITE_TITLE}}" />
+  <meta property="og:description" content="{{TAGLINE}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta name="theme-color" content="{{BRAND_COLOR}}" />
+
+  <!-- OFL Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Structured Data (SEO Schema) -->
+  <script type="application/ld+json">{{SEO_SCHEMA_JSON}}</script>
+</head>
+<body>
+  <!-- Sticky Header aur Navigation -->
+  <header class="hz-header" id="hzTopHeader">
+    <div class="hz-shell hz-header-row">
+      <a href="#top" class="hz-brand" aria-label="{{BUSINESS_NAME}} home">
+        <span class="hz-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path d="M12 12l8-4.5" />
+            <path d="M12 12v9" />
+            <path d="M12 12L4 7.5" />
+          </svg>
+        </span>
+        <span class="hz-brand-text">{{BUSINESS_NAME}}</span>
+      </a>
+
+      <nav class="hz-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+
+      <div class="hz-header-actions">
+        <a href="tel:{{PHONE}}" class="hz-btn hz-btn-outline hz-btn-sm hz-hide-mobile" data-track-action="header_call">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Call Now</span>
+        </a>
+        <button type="button" class="hz-menu-toggle" id="hzMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="hzMobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="hz-mobile-drawer" id="hzMobileDrawer" hidden>
+      <div class="hz-shell hz-drawer-links">
+        <a href="#about">About Us</a>
+        <a href="#services">Services &amp; Rates</a>
+        <a href="#gallery">Our Work</a>
+        <a href="#reviews">Customer Reviews</a>
+        <a href="#visit">Location &amp; Hours</a>
+        <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="hz-btn hz-btn-primary hz-btn-block" data-track-action="drawer_save_contact">Save Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Hero Section with Gradient Scrim -->
+    <section class="hz-hero" aria-label="Business introduction">
+      <div class="hz-hero-media">
+        <img src="{{HERO_IMAGE}}" alt="{{BUSINESS_NAME}} in {{CITY}}" class="hz-hero-img" id="hzHeroImg" loading="eager" />
+        <div class="hz-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="hz-shell hz-hero-inner">
+        <div class="hz-hero-copy">
+          <div class="hz-pill">
+            <span class="hz-pill-dot" aria-hidden="true"></span>
+            <span>{{CATEGORY}} &bull; {{CITY}}</span>
+          </div>
+          <h1 class="hz-hero-title">{{BUSINESS_NAME}}</h1>
+          <p class="hz-hero-tagline">{{TAGLINE}}</p>
+
+          <div class="hz-hero-cta">
+            <a href="https://wa.me/{{WHATSAPP}}?text=Hi%2C%20I%20found%20your%20business%20online%20and%20would%20like%20to%20enquire." class="hz-btn hz-btn-accent hz-btn-lg" target="_blank" rel="noopener" data-track-action="hero_whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>WhatsApp Enquiry</span>
+            </a>
+            <a href="tel:{{PHONE}}" class="hz-btn hz-btn-ghost-light hz-btn-lg" data-track-action="hero_call">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>{{PHONE}}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Item Floating Trust Strip -->
+    <section class="hz-trust-wrap" aria-label="Key highlights">
+      <div class="hz-shell">
+        <div class="hz-trust-grid">
+          <div class="hz-trust-item">
+            <span class="hz-trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </span>
+            <div>
+              <strong class="hz-trust-label">Verified Local</strong>
+              <span class="hz-trust-sub">Trusted in {{CITY}}</span>
+            </div>
+          </div>
+
+          <div class="hz-trust-item">
+            <span class="hz-trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <div>
+              <strong class="hz-trust-label">Quick Response</strong>
+              <span class="hz-trust-sub">Call &amp; WhatsApp support</span>
+            </div>
+          </div>
+
+          <div class="hz-trust-item">
+            <span class="hz-trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </span>
+            <div>
+              <strong class="hz-trust-label">Top-Rated Quality</strong>
+              <span class="hz-trust-sub">Consistent customer care</span>
+            </div>
+          </div>
+
+          <div class="hz-trust-item">
+            <span class="hz-trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </span>
+            <div>
+              <strong class="hz-trust-label">Clear Pricing</strong>
+              <span class="hz-trust-sub">No hidden surprises</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Business Story Section -->
+    <section class="hz-section" id="about">
+      <div class="hz-shell hz-about-layout">
+        <div class="hz-about-main hz-reveal">
+          <span class="hz-eyebrow">About Us</span>
+          <h2 class="hz-heading">Built on honest service and lasting relationships</h2>
+          <p class="hz-body-copy">{{ABOUT_TEXT}}</p>
+
+          <div class="hz-about-actions">
+            <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="hz-btn hz-btn-primary" data-track-action="about_save_contact">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              <span>Save Contact (.vcf)</span>
+            </a>
+            <a href="#services" class="hz-btn hz-btn-outline">Explore Services</a>
+          </div>
+        </div>
+
+        <aside class="hz-owner-card hz-reveal" aria-label="Business details">
+          <div class="hz-owner-badge">{{CATEGORY}}</div>
+          <h3 class="hz-owner-name">{{OWNER_NAME}}</h3>
+          <p class="hz-owner-role">Owner &bull; {{BUSINESS_NAME}}</p>
+
+          <div class="hz-meta-list">
+            <div class="hz-meta-row">
+              <span class="hz-meta-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <span>{{CITY}}</span>
+            </div>
+            <div class="hz-meta-row">
+              <span class="hz-meta-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </span>
+              <span>{{WORKING_HOURS}}</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services aur Rate Cards Section -->
+    <section class="hz-section hz-section-alt" id="services">
+      <div class="hz-shell">
+        <div class="hz-section-head hz-reveal">
+          <span class="hz-eyebrow">What We Offer</span>
+          <h2 class="hz-heading">Services &amp; Offerings</h2>
+          <p class="hz-subheading">Transparent options tailored for your needs. Reach out directly for custom requirements.</p>
+        </div>
+
+        <div class="hz-services-grid" id="hzServicesList">
+          {{SERVICES_HTML}}
+        </div>
+
+        <div class="hz-empty-state" id="hzServicesEmpty" hidden>
+          <p>Contact us directly on WhatsApp or phone for our latest service list and pricing.</p>
+          <a href="https://wa.me/{{WHATSAPP}}" class="hz-btn hz-btn-primary" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Gallery Grid -->
+    <section class="hz-section" id="gallery">
+      <div class="hz-shell">
+        <div class="hz-section-head hz-reveal">
+          <span class="hz-eyebrow">Portfolio</span>
+          <h2 class="hz-heading">Our Work Gallery</h2>
+          <p class="hz-subheading">A glimpse into our everyday quality, workspace, and finished highlights.</p>
+        </div>
+
+        <div class="hz-gallery-grid" id="hzGalleryGrid">
+          {{GALLERY_IMAGES_HTML}}
+        </div>
+
+        <div class="hz-empty-state" id="hzGalleryEmpty" hidden>
+          <p>New photos are being added soon. Message us on WhatsApp to request recent work samples.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Star Customer Reviews Section -->
+    <section class="hz-section hz-section-alt" id="reviews">
+      <div class="hz-shell">
+        <div class="hz-section-head hz-reveal">
+          <span class="hz-eyebrow">Customer Feedback</span>
+          <h2 class="hz-heading">What People Say</h2>
+          <p class="hz-subheading">Real experiences shared by customers who chose {{BUSINESS_NAME}}.</p>
+        </div>
+
+        <div class="hz-reviews-grid" id="hzReviewsList">
+          {{REVIEWS_HTML}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us / Map & Address Card -->
+    <section class="hz-section" id="visit">
+      <div class="hz-shell">
+        <div class="hz-visit-card hz-reveal">
+          <div class="hz-visit-info">
+            <span class="hz-eyebrow">Visit or Contact</span>
+            <h2 class="hz-heading">Get in Touch Today</h2>
+
+            <div class="hz-contact-stack">
+              <div class="hz-contact-item">
+                <span class="hz-contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="hz-contact-label">Address</span>
+                  <p class="hz-contact-val">{{ADDRESS}}</p>
+                </div>
+              </div>
+
+              <div class="hz-contact-item">
+                <span class="hz-contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="hz-contact-label">Working Hours</span>
+                  <p class="hz-contact-val">{{WORKING_HOURS}}</p>
+                </div>
+              </div>
+
+              <div class="hz-contact-item">
+                <span class="hz-contact-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="hz-contact-label">Phone</span>
+                  <p class="hz-contact-val"><a href="tel:{{PHONE}}">{{PHONE}}</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hz-visit-cta-panel">
+            <h3>Ready to connect?</h3>
+            <p>Call directly, open our location on Google Maps, or save our contact card to your phone in one tap.</p>
+            <div class="hz-cta-stack">
+              <a href="{{MAP_LINK}}" class="hz-btn hz-btn-primary hz-btn-block" target="_blank" rel="noopener" data-track-action="visit_map">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                  <line x1="8" y1="2" x2="8" y2="18" />
+                  <line x1="16" y1="6" x2="16" y2="22" />
+                </svg>
+                <span>Open in Google Maps</span>
+              </a>
+              <a href="https://wa.me/{{WHATSAPP}}" class="hz-btn hz-btn-accent hz-btn-block" target="_blank" rel="noopener" data-track-action="visit_whatsapp">Message on WhatsApp</a>
+              <a href="{{VCF_DATA_URI}}" download="contact.vcf" class="hz-btn hz-btn-outline hz-btn-block" data-track-action="visit_save_contact">1-Click Save Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Footer with Social Links aur SavLife Badge -->
+  <footer class="hz-footer">
+    <div class="hz-shell hz-footer-grid">
+      <div class="hz-footer-brand">
+        <h3 class="hz-footer-title">{{BUSINESS_NAME}}</h3>
+        <p class="hz-footer-desc">{{TAGLINE}}</p>
+        <div class="hz-social-row">
+          {{SOCIAL_LINKS_HTML}}
+        </div>
+      </div>
+
+      <div class="hz-footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+
+      <div class="hz-footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:{{PHONE}}">{{PHONE}}</a></li>
+          <li><a href="https://wa.me/{{WHATSAPP}}" target="_blank" rel="noopener">WhatsApp Chat</a></li>
+          <li><span>{{CITY}}</span></li>
+          <li><span>{{WORKING_HOURS}}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hz-shell hz-footer-bottom">
+      <p>&copy; <span id="hzYear">2026</span> {{BUSINESS_NAME}}. All rights reserved.</p>
+      <div class="hz-badge-slot">{{SAVLIFE_BADGE_HTML}}</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Call / WhatsApp Bar -->
+  <div class="hz-mobile-bar" role="navigation" aria-label="Quick contact actions">
+    <a href="tel:{{PHONE}}" class="hz-mbar-btn hz-mbar-call" data-track-action="mobile_bar_call">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>Call</span>
+    </a>
+    <a href="https://wa.me/{{WHATSAPP}}" class="hz-mbar-btn hz-mbar-wa" target="_blank" rel="noopener" data-track-action="mobile_bar_whatsapp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

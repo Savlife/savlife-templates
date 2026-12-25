@@ -1,0 +1,24 @@
+{
+  "slug": "site-horizon-studio",
+  "name": "Horizon Studio",
+  "tier": "growth",
+  "tierLabel": "Growth",
+  "allowedPlans": ["growth", "pro"],
+  "category": "local-business",
+  "categoryLabel": "Local Businesses & Agencies",
+  "vibe": "Airy & Trustworthy",
+  "isDark": false,
+  "accent": "#DC2626",
+  "gradient": "linear-gradient(135deg, #13295E 0%, #2887C8 100%)",
+  "defaultBiz": "Verma Advisory & Services",
+  "sampleTagline": "Reliable local expertise, transparent pricing, and fast support right in your city.",
+  "sampleServices": [
+    "Standard Consultation — ₹499",
+    "Priority On-Site Visit — ₹999",
+    "Complete Service Package — ₹2,499",
+    "Annual Support Plan — ₹5,999"
+  ],
+  "desc": "An airy, full-bleed single-page template with a floating trust strip, crisp service cards, work gallery, 5-star reviews, 1-click Save Contact (.vcf), and mobile Call/WhatsApp bar built for any Indian SMB.",
+  "entryPath": "websites/site-horizon-studio/index.html",
+  "thumbPath": "websites/site-horizon-studio/thumb.webp"
+}
